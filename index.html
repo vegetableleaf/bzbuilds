@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benjamin Zhu</title>
+<meta name="description" content="Benjamin Zhu studies materials science and engineering and is learning security. Composites, metal 3D printing, defect detection, AI and Hack The Box.">
+<meta property="og:title" content="Benjamin Zhu">
+<meta property="og:description" content="Materials, machine learning and security. Find the flaw.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bzbuilds.net/">
+<link rel="canonical" href="https://bzbuilds.net/">
+<meta name="theme-color" content="#051719">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Benjamin Zhu, back to top">bz</a>
+  <nav aria-label="Sections">
+    <a href="#composites">Composites</a><a href="#metal">Metal</a><a href="#vision">Vision</a><a href="#builds">Builds</a><a href="#security">Security</a><a href="#kit">Skills</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <button id="found" type="button" aria-expanded="false" aria-controls="flawcard"><i></i><span><b id="count">0</b> of 6 flaws</span></button>
+    <button id="motion" type="button" aria-pressed="false">Pause motion</button>
+  </div>
+</header>
+<nav class="core" aria-label="Jump to a section"></nav>
+<button id="flaw" type="button" hidden><span>Inspect this flaw</span></button>
+<aside id="flawcard" aria-live="polite" hidden><button type="button" class="x" aria-label="Close">×</button><h2></h2><p></p></aside>
+
+<main>
+<section class="hero" id="top" data-scene="0">
+  <h1 aria-label="Benjamin Zhu"><span class="name" aria-hidden="true">Benjamin</span><span class="name" aria-hidden="true">Zhu</span></h1>
+  <div class="lede">
+    <p class="big">I study materials and I’m learning security. Both come down to finding the flaw in a structure before it fails.</p>
+    <p>Materials Science &amp; Engineering and the Integrated Science Program at Northwestern University. Expected graduation 2029.</p>
+    <p class="go"><a class="btn hot" href="#composites">See the work</a><a class="btn" href="#contact">Get in touch</a></p>
+  </div>
+  <p class="hint">Every scene on this page hides one flaw. Look for the pulsing ring.</p>
+</section>
+
+<div id="work"></div>
+<section id="composites" data-scene="1">
+  <div class="intro">
+    <h2><span class="pull">Soft composites,</span><span class="pull">pulled to failure</span></h2>
+    <div class="who"><p class="big">Research Assistant, Cao Research Lab, Northwestern</p><p class="when">October 2025 to June 2026</p></div>
+  </div>
+  <div class="body">
+    <ul class="facts">
+      <li>Developed frameworks and methods to optimize how <b>PDMS-textile composites</b> are synthesized and fracture-tested.</li>
+      <li>Assisted with making a <b>TPU and conductive-yarn composite</b> for flexible strain sensors.</li>
+      <li>Reported observations and results with other researchers as fabrication and processing parameters changed.</li>
+    </ul>
+    <div class="reel" data-label="Photos and clips from the Cao Lab">
+      <figure class="p"><img src="media/panel.webp" width="975" height="1300" alt="Dark red woven composite panel in an aluminum casting frame, held by gloved hands"><figcaption>A textile composite panel in its casting frame.</figcaption></figure>
+      <figure class="p"><video data-src="media/cut-red.mp4" poster="media/cut-red.jpg" width="640" height="706" muted loop playsinline aria-label="A laser cutter head firing over a red composite panel"></video><figcaption>Cutting a composite panel on the CO₂ laser.</figcaption></figure>
+      <figure class="p"><img loading="lazy" src="media/me.webp" width="796" height="1061" alt="Benjamin in a blue lab coat and green gloves giving two thumbs up in the lab"><figcaption>Me in the Cao Lab.</figcaption></figure>
+      <figure class="p"><img loading="lazy" src="media/mold.webp" width="750" height="1000" alt="Stacked clear acrylic plates with a dogbone-shaped cavity"><figcaption>Acrylic dogbone molds for tensile samples.</figcaption></figure>
+      <figure class="l"><img loading="lazy" src="media/team.webp" width="1300" height="975" alt="Benjamin and two labmates in blue lab coats taking a selfie at the bench"><figcaption>With labmates at the bench.</figcaption></figure>
+      <figure class="p"><video data-src="media/cut-acrylic.mp4" poster="media/cut-acrylic.jpg" width="640" height="854" muted loop playsinline aria-label="A laser cutter tracing dogbone shapes in an acrylic sheet"></video><figcaption>Dogbone shapes, laser-cut in acrylic.</figcaption></figure>
+      <figure class="p"><img loading="lazy" src="media/panel-lift.webp" width="825" height="1100" alt="A second red composite panel in its aluminum frame"><figcaption>A second panel in its frame.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="metal" data-scene="2">
+  <div class="intro">
+    <h2><span class="pull">Metal, printed</span><span class="pull">layer by layer</span></h2>
+    <div class="who"><p class="big">Laboratory Assistant, CHiMaD Metals Processing Facility, Northwestern</p><p class="when">December 2025 to June 2026</p></div>
+  </div>
+  <div class="body">
+    <ul class="facts">
+      <li>Assisted with operating and maintaining a <b>DMG-MORI LT-12</b> powder bed printer, a <b>hot isostatic press</b> and metal powder sieves.</li>
+      <li>Cleared excess <b>aluminum and Ti-64 powder</b> from surfaces and equipment.</li>
+      <li>Cleaned equipment parts in an IPA-based ultrasonic cleaner.</li>
+    </ul>
+    <div class="reel" data-label="Photos and clips from the metals facility">
+      <figure class="l"><video data-src="media/laser.mp4" poster="media/laser.jpg" width="640" height="552" muted loop playsinline aria-label="A laser spot melting rows of round parts on the build plate"></video><figcaption>The laser melting one layer, filmed through the chamber window.</figcaption></figure>
+      <figure class="l"><img loading="lazy" src="media/hearts.webp" width="1200" height="928" alt="Five heart-shaped metal prints on a build plate"><figcaption>Hearts on the build plate. The scene above is modeled on this print.</figcaption></figure>
+      <figure class="l"><video data-src="media/recoat.mp4" poster="media/recoat.jpg" width="640" height="592" muted loop playsinline aria-label="A recoater blade sweeping fresh powder over the build plate"></video><figcaption>The recoater spreading the next layer of powder.</figcaption></figure>
+      <figure class="l"><img loading="lazy" src="media/screen.webp" width="1288" height="803" alt="Printer control screen with a chamber camera view, a layer view and build progress"><figcaption>Job control in the middle of a build. Job details are blurred.</figcaption></figure>
+      <figure class="q"><img loading="lazy" src="media/sieve.webp" width="1200" height="1200" alt="Fine grey metal powder in a round steel sieve"><figcaption>Metal powder in the sieve.</figcaption></figure>
+      <figure class="l"><img loading="lazy" src="media/recipe.webp" width="1300" height="1099" alt="Hot isostatic press screen asking to confirm an 18-segment program"><figcaption>A hot isostatic press cycle, ready to run. The program name is blurred.</figcaption></figure>
+      <figure class="q"><img loading="lazy" src="media/regulators.webp" width="1200" height="1200" alt="Three pressure gauges and two regulators on a yellow wall"><figcaption>Gas regulators.</figcaption></figure>
+      <figure class="p"><img loading="lazy" src="media/hip.webp" width="933" height="1300" alt="Hot isostatic press operator screen with vacuum, compressor, gas and vent controls"><figcaption>Vacuum, compressor, gas and vent controls for the press.</figcaption></figure>
+      <figure class="q"><img loading="lazy" src="media/valve.webp" width="1125" height="1200" alt="A steel powder valve with a blue ball handle"><figcaption>Powder valve on the printer.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="vision" data-scene="3">
+  <div class="intro">
+    <h2><span class="pull">Teaching a model</span><span class="pull">to spot defects</span></h2>
+    <div class="who"><p class="big">Engineering Intern, IPG Photonics, Marlborough, MA</p><p class="when">June to September 2026</p></div>
+  </div>
+  <div class="body">
+    <div class="lines">
+      <div class="line"><h3>Diode boards</h3><p>YOLOv11 models that find defects in images of diode boards.</p>
+        <ol><li>Annotate</li><li>Parse</li><li>Compile</li><li>Train</li><li>Evaluate</li><li>Deploy</li></ol></div>
+      <div class="line"><h3>SrB₄O₇ crystals</h3><p>Segmentation workflows that outline crystals in images.</p>
+        <ol><li>Annotate</li><li>Parse</li><li>Compile</li><li>Train</li></ol></div>
+    </div>
+    <p class="note">The scene behind this section is an illustration. No IPG images are shown.</p>
+  </div>
+</section>
+
+<section id="builds" data-scene="4">
+  <div class="intro">
+    <h2><span class="pull">Things I built</span><span class="pull">on my own time</span></h2>
+    <div class="who"><p class="big">An AI that plays a real-time game, a business card that is a circuit board, and a macropad.</p></div>
+  </div>
+  <div class="body">
+    <article class="clash">
+      <div><h3>ClashAI</h3><p>An agent that plays Clash Royale in real time from on-screen information only. A transformer policy reads the units and the board, then decides whether to play, which card, and where. The scene behind this section illustrates that last choice: the taller the tile, the better the policy rates a play there.</p>
+      <p class="go"><a class="btn hot" href="https://github.com/vegetableleaf/ClashAI">ClashAI on GitHub</a></p>
+      <p class="note">Python and PyTorch. Not affiliated with Supercell.</p></div>
+      <ol class="steps">
+        <li><b>14,661</b><span>professional replays, re-simulated tick by tick to learn from</span></li>
+        <li><b>PPO</b><span>reinforcement learning against a league of opponent decks</span></li>
+        <li><b>95%</b><span>confidence intervals from paired simulator tests before a new model is accepted</span></li>
+      </ol>
+    </article>
+    <div class="pair">
+      <article><div class="tilt"><img loading="lazy" src="media/bizcard.webp" width="1100" height="630" alt="Black circuit board business card with gold artwork, contact details, an antenna coil and an N-bromosuccinimide molecule"></div>
+        <h3>PCB business card</h3><p>An NFC chip, a blue LED and an antenna coil, with N-bromosuccinimide drawn into the artwork. Designed in EasyEDA in June 2025, and rendered here from the board’s own file.</p>
+        <p class="go"><a class="btn" href="https://github.com/vegetableleaf/PCB_BizCard">Card files</a></p></article>
+      <article><div class="tilt"><img loading="lazy" src="media/benpad.webp" width="1100" height="947" alt="Green circuit board layout with eight key switch positions and an OLED panel"></div>
+        <h3>BenPad</h3><p>An 8-key macropad with an OLED screen and an RP2040 board. The case is from Onshape, the circuit board from KiCad, and the firmware runs on KMK.</p>
+        <p class="go"><a class="btn" href="https://github.com/vegetableleaf/BenPad">BenPad files</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section id="security" data-scene="5">
+  <div class="intro">
+    <h2><span class="pull">Finding the</span><span class="pull">open door</span></h2>
+    <div class="who"><p class="big">Hack The Box practice, starting from the attacker’s side</p><p class="when">Since December 2026. CompTIA Security+ expected April 2027.</p></div>
+  </div>
+  <div class="body sec">
+    <div class="term">
+      <div class="top"><i></i><i></i><i></i><span>bz@bzbuilds: simulated session</span></div>
+      <div id="out" role="log" aria-label="Terminal output" tabindex="0"><p>Four machines, four services left open. Pick one to scan.</p></div>
+      <form id="cmd" autocomplete="off"><label for="in">$</label><input id="in" name="in" type="text" spellcheck="false" autocapitalize="off" aria-label="Type a command" placeholder="type help"></form>
+      <div class="chips"><button type="button">nmap meow</button><button type="button">nmap fawn</button><button type="button">nmap dancing</button><button type="button">nmap redeemer</button><button type="button">help</button></div>
+    </div>
+    <div class="side">
+      <h3>Starting Point, Tier 0: complete</h3>
+      <p>I enumerated each machine with nmap and got in through one misconfigured service: Telnet, FTP, SMB or Redis.</p>
+      <p>My writeups for Fawn and Dancing cover recon, how I got in, what tripped me up, and how a defender could detect and prevent it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kit" data-scene="6">
+  <div class="intro short">
+    <h2><span class="pull">Elements</span><span class="pull">I work with</span></h2>
+  </div>
+  <div class="body">
+    <div class="table" id="table">
+      <div class="key"><p>Pick a group</p><button type="button" data-g="lab" aria-pressed="false">Chemistry</button><button type="button" data-g="make" aria-pressed="false">Making</button><button type="button" data-g="code" aria-pressed="false">Code</button><button type="button" data-g="sec" aria-pressed="false">Security</button></div>
+    </div>
+    <div class="also">
+      <article><h3>US National Chemistry Olympiad</h3><p>National round qualifier, 2024. The national round is the top 1,000 students in chemistry.</p></article>
+      <article><h3>Acton-Boxborough Math Competition</h3><p>Head of Technology, September 2023 to May 2025. Ran the website, tracked scores and rankings, and drew problem diagrams in Asymptote.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="end">
+  <h2><span class="pull">Let’s talk</span></h2>
+  <p class="mail"><a href="mailto:benpecan106@gmail.com">benpecan106@gmail.com</a></p>
+  <p class="go"><a class="btn" href="https://github.com/vegetableleaf">GitHub</a><a class="btn" href="https://www.linkedin.com/in/benjamin-zhu-19b378296/">LinkedIn</a></p>
+  <p id="flag" class="note">Six flaws are hidden above. Find them all and a flag appears here.</p>
+</section>
+</main>
+<dialog id="box"><button type="button" class="x" aria-label="Close photo">×</button><img alt=""><p></p></dialog>
+<script src="scene.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
