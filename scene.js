@@ -1,4 +1,4 @@
-/* One particle system, seven structures. Every section of the page is a different
+/* One particle system, eight structures. Every section of the page is a different
    arrangement of the same points, and each arrangement hides one flaw.
    Plain WebGL, no libraries. createScene() returns null when WebGL is missing. */
 (function (root) {
@@ -14,7 +14,8 @@
     { base: '#040c2c', glow: '#1746d1', dot: '#6f9dff', hot: '#ffffff', accent: '#8fd8ff' },
     { base: '#03160f', glow: '#0b6f49', dot: '#e2ae45', hot: '#fff2c4', accent: '#f3c969' },
     { base: '#060a04', glow: '#2c5a0c', dot: '#b2f53a', hot: '#f6ffe2', accent: '#c4ff52' },
-    { base: '#0a1315', glow: '#3f6670', dot: '#dfeaec', hot: '#ffffff', accent: '#ffb27a' }
+    { base: '#0a1315', glow: '#3f6670', dot: '#dfeaec', hot: '#ffffff', accent: '#ffb27a' },
+    { base: '#0a0c10', glow: '#33485c', dot: '#ffc64a', hot: '#9fd0ff', accent: '#ffd257' }
   ];
 
   /* ---------- structures: each fills N points of [x, y, z, w] ---------- */
@@ -134,10 +135,42 @@
     return { pts: out, lines: new Float32Array(lines), flaw: nodes[open] };
   }
 
+  // A circuit board business card: outline, antenna coil, traces that carry pulses, a chip, an LED,
+  // and N-bromosuccinimide drawn in the corner. One via sits where it should not, on the chip.
+  function card(N, R) {
+    const out = new Float32Array(N * 4), W = 1.42, H = .86, segs = [], lines = [];
+    const path = (pts, id, close) => { for (let i = 0; i < pts.length - (close ? 0 : 1); i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; segs.push([a, b, id, Math.hypot(a[0] - b[0], a[1] - b[1])]); } };
+    path([[-W, -H], [W, -H], [W, H], [-W, H]], -1, true);
+    let coil = []; // rectangular spiral antenna
+    for (let k = 0; k < 6; k++) { const d = k * .06; coil.push([.42 + d, .7 - d], [1.28 - d, .7 - d], [1.28 - d, -.34 + d], [.42 + d + .06, -.34 + d]); }
+    path(coil, 0);
+    const chip = [-.12, .2], led = [-.86, .52];
+    [[[.42, .7], [.2, .7], [.2, .3], [.06, .3]], [[.78, -.04], [.78, .14], [.3, .14], [.3, .2], [.06, .2]], [[-.3, .3], [-.5, .3], [-.5, .52], [-.8, .52]], [[-.92, .52], [-1.2, .52], [-1.2, .06], [-.6, .06], [-.6, .2], [-.3, .2]], [[-.3, .1], [-.42, .1], [-.42, -.16], [.12, -.16], [.12, .02]], [[0, .4], [0, .62], [-.62, .62], [-.62, .74], [-1.24, .74]]].forEach((p, i) => path(p, i + 1));
+    const c = [-.5, -.52], pent = [0, 1, 2, 3, 4].map(i => { const a = Math.PI / 2 + i * TAU / 5; return [c[0] + Math.cos(a) * .17, c[1] + Math.sin(a) * .17]; });
+    path(pent, 8, true); path([pent[0], [c[0], c[1] + .3]], 8);
+    for (const i of [1, 4]) { const d = [pent[i][0] - c[0], pent[i][1] - c[1]], e = [c[0] + d[0] * 1.75, c[1] + d[1] * 1.75]; path([[pent[i][0] + .012, pent[i][1] + .02], [e[0] + .012, e[1] + .02]], 8); path([[pent[i][0] - .012, pent[i][1] - .02], [e[0] - .012, e[1] - .02]], 8); }
+    for (let i = 0; i < 4; i++) path([[-W + .06, -.72 - i * .035], [W - .06, -.72 - i * .035]], 9);
+    const total = segs.reduce((a, s) => a + s[3], 0), via = [chip[0] + .05, chip[1] + .04, .07];
+    let n = 0; const put = (x, y, z, w) => { if (n < N) out.set([x, y, z, w], n++ * 4); };
+    for (let i = 0; i < N * .16; i++) put((R() * 2 - 1) * W, (R() * 2 - 1) * H, -.03, -1);
+    for (let i = 0; i < N * .05; i++) { const e = R() * 4 | 0, u = (R() - .5) * .36, k = .18; put(chip[0] + (e < 2 ? (e ? k : -k) : u), chip[1] + (e < 2 ? u : (e === 2 ? k : -k)), .02 + R() * .05, -2); }
+    for (let i = 0; i < N * .03; i++) put(chip[0] + (R() - .5) * .36, chip[1] + (R() - .5) * .36, .07, -2);
+    for (let i = 0; i < N * .016; i++) { const d = fib(i, N * .016); put(led[0] + d[0] * .06, led[1] + d[1] * .045, .03 + Math.abs(d[2]) * .05, -3); }
+    for (let i = 0; i < N * .012; i++) { const a = R() * TAU, q = .03 + R() * .022; put(via[0] + Math.cos(a) * q, via[1] + Math.sin(a) * q, via[2] + .012, -4); }
+    let acc = 0, si = 0; const left = N - n;
+    for (let i = 0; i < left; i++) {
+      const at = (i + .5) / left * total; while (at > acc + segs[si][3] && si < segs.length - 1) acc += segs[si++][3];
+      const [a, b, id, l] = segs[si], u = Math.min(1, (at - acc) / l), j = (R() - .5) * (id < 0 ? .012 : .022), ux = (b[1] - a[1]) / l, uy = -(b[0] - a[0]) / l;
+      put(a[0] + (b[0] - a[0]) * u + ux * j, a[1] + (b[1] - a[1]) * u + uy * j, .012, id < 0 ? -1.2 : id >= 8 ? -1.4 : at * .55);
+    }
+    return { pts: out, flaw: via };
+  }
+
   /* where each structure sits: [side offset, height, scale, tilt x, turn y] on wide screens */
   const POSE = [
     [.66, .12, 1.18, .32, .5], [.7, 0, 1.12, -.16, -.46], [.68, -.06, 1.1, .98, .5], [.66, .02, 1.0, -.1, -.4],
-    [.7, -.1, .98, .86, .6], [.68, 0, 1.12, .15, .3], [.66, .04, 1.2, .32, .5]
+    [.7, -.1, .98, .86, .6], [.68, 0, 1.12, .15, .3], [.66, .04, 1.2, .32, .5],
+    [.66, .06, .9, -.34, -.42]
   ];
 
   const VS = `
@@ -149,7 +182,9 @@ varying vec3 vC; varying float vA;
 vec3 temper(float h){ vec3 c=mix(vec3(.18,.86,.80),vec3(.16,.50,.98),smoothstep(0.,.36,h)); c=mix(c,vec3(.93,.38,.15),smoothstep(.36,.68,h)); return mix(c,vec3(1.,.80,.36),smoothstep(.68,1.,h)); }
 vec4 shape(vec4 p, float id, float lp, out float heat, out float vis){
   heat=0.; vis=1.; vec3 q=p.xyz; float z=1.;
-  if(id<.5||id>5.5){ heat=p.w>1.5?0.:p.w*.35; vis=p.w>1.5?.45:1.; q*=1.+.012*sin(T*.9+p.x*4.); }
+  if(id>6.5){ if(p.w<-3.5){ heat=.8+.2*sin(T*5.); vis=1.3; } else if(p.w<-2.5){ heat=.95; vis=1.1+.35*sin(T*2.2); } else if(p.w<-1.6){ vis=.8; heat=.1; } else if(p.w<-1.1){ vis=1.15; } else if(p.w<0.){ vis=.22; }
+    else { float d=abs(fract(p.w-T*.26)-.5); heat=1.15*exp(-d*d*900.); vis=1.2+heat; } q.z+=.02*sin(q.x*2.+T*.7); }
+  else if(id<.5||id>5.5){ heat=p.w>1.5?0.:p.w*.35; vis=p.w>1.5?.45:1.; q*=1.+.012*sin(T*.9+p.x*4.); }
   else if(id<1.5){ float o=smoothstep(.15,.75,lp); q.y*=1.+.10*o; q.x*=1.-.05*o; float e=max(0.,q.x-.22+.12*o);
     q.y+=sign(p.y)*o*.30*sqrt(e)*exp(-abs(p.y)*2.4); q.z+=.05*sin(q.x*3.+T*.8)+.04*sin(q.y*2.6-T*.6);
     float d=length(q.xy-vec2(.22-.12*o,0.)); heat=.9*o*exp(-d*d*16.); vis=.07+1.25*smoothstep(-.02,.085,p.z)+heat*.35; }
@@ -176,11 +211,11 @@ void main(){
   gl_Position=vec4(P.x*F/AS,P.y*F,(d-1.)*.2,d);
   float heat=mix(hA,hB,t)+mid*.35, v=mix(vaA,vaB,t);
   vec3 cA=mix(DA,HA,clamp(heat,0.,1.)), cB=mix(DB,HB,clamp(heat,0.,1.));
-  if(ID.x>5.5) cA=mix(cA,temper(clamp(a.y*.42+.5,0.,1.)),.85); if(ID.y>5.5) cB=mix(cB,temper(clamp(b.y*.42+.5,0.,1.)),.85);
+  if(ID.x>5.5&&ID.x<6.5) cA=mix(cA,temper(clamp(a.y*.42+.5,0.,1.)),.85); if(ID.y>5.5&&ID.y<6.5) cB=mix(cB,temper(clamp(b.y*.42+.5,0.,1.)),.85);
   vC=mix(cA,cB,t)*(1.+heat*.9);
   float depth=clamp(1.25-(d-3.)*.42,.18,1.);
   vA=v*depth*(.8+.2*s.z);
-  float big=mix(abs(ID.x-1.)<.5?1.75:1.,abs(ID.y-1.)<.5?1.75:1.,t);
+  float big=mix(abs(ID.x-1.)<.5?1.75:ID.x>6.5?1.35:1.,abs(ID.y-1.)<.5?1.75:ID.y>6.5?1.35:1.,t);
   gl_PointSize=PX*big*(1.+heat*1.1+mid*.4)*(.75+s.y*.5)*4.2/d*step(.01,v);
 }`;
   const FS = `
@@ -206,7 +241,7 @@ void main(){ vec2 p=vec2(u.x*AS,u.y), c=vec2(C.x*AS,C.y);
       return { p, u, at: k => gl.getAttribLocation(p, k) };
     };
     const buf = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; };
-    const S = [lattice(N, R, true), weave(N, R), hearts(N, R), board(N, R), policy(N, R), network(N, R), lattice(N, R, false)];
+    const S = [lattice(N, R, true), weave(N, R), hearts(N, R), board(N, R), policy(N, R), network(N, R), lattice(N, R, false), card(N, R)];
     for (const s of S) { s.b = buf(s.pts); if (s.lines) { s.lb = buf(s.lines); s.ln = s.lines.length / 3; s.lines = null; } s.pts = null; }
     const seeds = new Float32Array(N * 3); for (let i = 0; i < seeds.length; i++) seeds[i] = R();
     const sb = buf(seeds), qb = buf(new Float32Array([-1, -1, 3, -1, -1, 3]));
@@ -230,9 +265,9 @@ void main(){ vec2 p=vec2(u.x*AS,u.y), c=vec2(C.x*AS,C.y);
     };
     const attr = (g, k, b, n) => { const l = g.at(k); if (l < 0) return; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 0, 0); };
 
-    /* st: { w, h, dpr, t, i, m, local[], px, py, dim, still } -> i = scene, m = blend toward i + 1 */
+    /* st: { w, h, dpr, t, i, m, local[], px, py, dim, still } -> i, j = the two scenes, m = blend from i to j; local is keyed by scene */
     function render(st) {
-      const i = st.i, j = Math.min(i + 1, S.length - 1), m = st.m, as = st.w / st.h, A = C[i], B = C[j], qa = pose(i, st), qb2 = pose(j, st);
+      const i = st.i, j = st.j === undefined ? i : st.j, m = st.m, as = st.w / st.h, A = C[i], B = C[j], qa = pose(i, st), qb2 = pose(j, st);
       const quiet = 1 - .8 * Math.sin(Math.PI * m); // dip to near-dark between colors so they never blend into mud or purple
       const dark = [.022, .034, .038], veil = .85 * Math.sin(Math.PI * m), base = mix3(mix3(A.base, B.base, m), dark, veil), glow = mix3(mix3(A.glow, B.glow, m), dark, veil);
       gl.viewport(0, 0, st.w * st.dpr, st.h * st.dpr); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
@@ -242,7 +277,7 @@ void main(){ vec2 p=vec2(u.x*AS,u.y), c=vec2(C.x*AS,C.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
       gl.useProgram(L.p); gl.uniform1f(L.u.F, F); gl.uniform1f(L.u.AS, as);
-      for (const [k, q, vis] of [[i, qa, 1 - m * 3], [j, qb2, m * 3 - 2]]) if (S[k].lb && vis > 0 && (k !== i || q === qa)) {
+      for (const [k, q, vis] of [[i, qa, i === j ? 1 : 1 - m * 3], [j, qb2, m * 3 - 2]]) if (S[k].lb && vis > 0 && (k !== i || q === qa)) {
         attr(L, 'p', S[k].lb, 3); gl.uniformMatrix3fv(L.u.R, false, q.r); gl.uniform3fv(L.u.O, q.o); gl.uniform1f(L.u.K, q.k);
         gl.uniform3fv(L.u.C, C[k].dot); gl.uniform1f(L.u.A, .26 * Math.min(1, vis) * st.dim * (1 - Math.min(1, (st.boot || 0) * 3))); gl.drawArrays(gl.LINES, 0, S[k].ln);
       }
@@ -254,7 +289,7 @@ void main(){ vec2 p=vec2(u.x*AS,u.y), c=vec2(C.x*AS,C.y);
       gl.uniform3fv(u.DA, A.dot); gl.uniform3fv(u.DB, B.dot); gl.uniform3fv(u.HA, A.hot); gl.uniform3fv(u.HB, B.hot);
       gl.uniform3f(u.PTR, st.px * as * 4.2 / F, st.py * 4.2 / F, st.touch ? 1 : 0);
       gl.drawArrays(gl.POINTS, 0, N);
-      return S[i].flaw && i < 6 ? project(flawAt(i, st), qa, st) : null;
+      return S[i].flaw && i !== 6 ? project(flawAt(i, st), qa, st) : null;
     }
     // follow the shader's own motion so the marker stays on the flaw
     function flawAt(i, st) {

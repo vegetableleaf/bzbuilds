@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware · Benjamin Zhu</title>
+<meta name="description" content="A circuit board business card and the BenPad macropad, with parts lists and what went wrong along the way.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hardware · Benjamin Zhu">
+<meta property="og:description" content="A circuit board business card and the BenPad macropad, with parts lists and what went wrong along the way.">
+<meta property="og:url" content="https://bzbuilds.net/hardware">
+<link rel="canonical" href="https://bzbuilds.net/hardware">
+<meta name="theme-color" content="#0a0c10">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="index.html" aria-label="Benjamin Zhu, home">bz</a>
+  <nav id="nav" aria-label="Pages"><a href="composites.html" data-p="composites">Composites</a><a href="metal.html" data-p="metal">Metal</a><a href="vision.html" data-p="vision">Vision</a><a href="clashai.html" data-p="clashai">ClashAI</a><a href="hardware.html" data-p="hardware" aria-current=page>Hardware</a><a href="security.html" data-p="security">Security</a><a href="about.html" data-p="about">About</a></nav>
+  <div class="tools">
+    <button id="found" type="button" aria-expanded="false" aria-controls="flawcard"><i></i><span><b id="count">0</b> of 7 flaws</span></button>
+    <button id="motion" type="button" aria-pressed="false">Pause motion</button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<nav class="core" aria-label="Jump"></nav>
+<button id="flaw" type="button" hidden><span>Inspect this flaw</span></button>
+<aside id="flawcard" aria-live="polite" hidden><button type="button" class="x" aria-label="Close">×</button><h2></h2><p></p></aside>
+
+<main id="main" data-page="hardware">
+<section class="page" id="top" data-scene="7" data-name="Hardware">
+  <div class="intro">
+    <h1 class="title"><span class="pull">Circuit boards</span><span class="pull">I drew myself</span></h1>
+    <div class="who"><p class="big">A business card that is a circuit board, and an 8-key macropad</p><p class="when">June 2025</p></div>
+  </div>
+  <div class="body">
+    <section class="show" aria-labelledby="bc"><div class="tilt big"><img loading="lazy" src="media/bizcard.webp" width="1100" height="630" alt="Black circuit board business card with gold artwork, contact details, an antenna coil and an N-bromosuccinimide molecule"></div>
+      <div><h2 id="bc">PCB business card</h2><p class="big">An NFC chip, a blue LED and an antenna coil on a card you can hand to someone. I drew N-bromosuccinimide into the artwork.</p>
+      <p class="go"><a class="btn" href="https://github.com/vegetableleaf/PCB_BizCard">Card files on GitHub</a></p></div></section>
+    <div><h2>Four evenings in June 2025</h2>
+    <ol class="log">
+      <li><b>June 22</b><p>KiCad could see my downloaded symbols but none of the footprints. I installed EasyEDA and went to bed.</p></li>
+      <li><b>June 23</b><p>I wired the schematic and ran autoroute. One connection would not route, so I put a via right on top of the NFC chip.</p></li>
+      <li><b>June 24</b><p>The design rule check flagged that via. I routed again, moved nodes by hand, and connected it with no via.</p></li>
+      <li><b>June 25</b><p>I added a QR code and a few decals to the back.</p></li>
+    </ol></div>
+    <div class="duo parts"><div><h2>$0.92 of parts</h2><p>Before the bare board and shipping.</p></div>
+      <dl><div><dt>NFC chip, NT3H2111</dt><dd>$0.87</dd></div><div><dt>Blue LED</dt><dd>$0.03</dd></div><div><dt>47 Ω resistor</dt><dd>$0.01</dd></div><div><dt>220 nF capacitor</dt><dd>$0.01</dd></div></dl></div>
+    <section class="demo" aria-labelledby="bp">
+      <div class="say"><h2 id="bp">BenPad</h2><p>My first Highway project: an 8-key macropad with an OLED screen. Press a key here, or 1 to 8 on your keyboard.</p>
+        <p class="go"><a class="btn" href="https://github.com/vegetableleaf/BenPad">BenPad files on GitHub</a></p></div>
+      <div class="pad" data-w="pad"><output class="oled" aria-live="polite">BenPad</output><div class="keys"></div></div>
+    </section>
+    <div class="show flip"><div class="tilt big"><img loading="lazy" src="media/benpad.webp" width="1100" height="947" alt="Green circuit board layout with eight key switch positions and an OLED panel"></div><div><h2>What is inside</h2>
+      <ul class="plain"><li>Seeed XIAO RP2040 microcontroller</li><li>128 × 32 OLED screen</li><li>8 Cherry MX switches and 8 diodes in a key matrix</li><li>Circuit board drawn in KiCad</li><li>Two-piece case modeled in Onshape, held by 4 screws and heat-set inserts</li></ul></div></div>
+    <footer class="foot"><p class="mail"><a href="mailto:benpecan106@gmail.com">benpecan106@gmail.com</a></p>
+  <p class="go"><a class="btn" href="https://github.com/vegetableleaf">GitHub</a><a class="btn" href="https://www.linkedin.com/in/benjamin-zhu-19b378296/">LinkedIn</a></p></footer>
+  </div>
+</section>
+<section class="next" data-scene="5" data-name="Security"><a href="security.html"><span class="title"><span class="pull">Finding the</span><span class="pull">open door</span></span><span class="big">Next: Security</span></a></section>
+</main>
+<dialog id="box"><button type="button" class="x" aria-label="Close photo">×</button><img alt=""><p></p></dialog>
+<script src="scene.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

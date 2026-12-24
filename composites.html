@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composites · Benjamin Zhu</title>
+<meta name="description" content="PDMS-textile composites and conductive-yarn strain sensors in the Cao Research Lab at Northwestern, with photos and a pull test to try.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Composites · Benjamin Zhu">
+<meta property="og:description" content="PDMS-textile composites and conductive-yarn strain sensors in the Cao Research Lab at Northwestern, with photos and a pull test to try.">
+<meta property="og:url" content="https://bzbuilds.net/composites">
+<link rel="canonical" href="https://bzbuilds.net/composites">
+<meta name="theme-color" content="#1c0407">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="index.html" aria-label="Benjamin Zhu, home">bz</a>
+  <nav id="nav" aria-label="Pages"><a href="composites.html" data-p="composites" aria-current=page>Composites</a><a href="metal.html" data-p="metal">Metal</a><a href="vision.html" data-p="vision">Vision</a><a href="clashai.html" data-p="clashai">ClashAI</a><a href="hardware.html" data-p="hardware">Hardware</a><a href="security.html" data-p="security">Security</a><a href="about.html" data-p="about">About</a></nav>
+  <div class="tools">
+    <button id="found" type="button" aria-expanded="false" aria-controls="flawcard"><i></i><span><b id="count">0</b> of 7 flaws</span></button>
+    <button id="motion" type="button" aria-pressed="false">Pause motion</button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<nav class="core" aria-label="Jump"></nav>
+<button id="flaw" type="button" hidden><span>Inspect this flaw</span></button>
+<aside id="flawcard" aria-live="polite" hidden><button type="button" class="x" aria-label="Close">×</button><h2></h2><p></p></aside>
+
+<main id="main" data-page="composites">
+<section class="page" id="top" data-scene="1" data-name="Composites">
+  <div class="intro">
+    <h1 class="title"><span class="pull">Soft composites,</span><span class="pull">pulled to failure</span></h1>
+    <div class="who"><p class="big">Research Assistant, Cao Research Lab, Northwestern</p><p class="when">October 2025 to June 2026</p></div>
+  </div>
+  <div class="body">
+    <ul class="facts">
+      <li>Developed frameworks and methods to optimize how <b>PDMS-textile composites</b> are synthesized and fracture-tested.</li>
+      <li>Assisted with making a <b>TPU and conductive-yarn composite</b> for flexible strain sensors.</li>
+      <li>Reported observations and results with other researchers as fabrication and processing parameters changed.</li>
+    </ul>
+    <div class="row"><figure class="p"><video data-src="media/cut-acrylic.mp4" poster="media/cut-acrylic.jpg" width="640" height="854" muted loop playsinline aria-label="A laser cutter tracing dogbone shapes in an acrylic sheet"></video><figcaption>Dogbone shapes, laser-cut in acrylic.</figcaption></figure><div><h2>Cut the mold</h2><p class="big">Dogbone shapes are laser-cut out of acrylic sheet. The wide ends give the test machine something to hold, so the sample stretches and breaks in the narrow middle.</p></div></div>
+    <div class="row alt"><figure class="p"><img loading="lazy" src="media/panel.webp" width="975" height="1300" alt="Dark red woven composite panel in an aluminum casting frame, held by gloved hands"><figcaption>A textile composite panel in its casting frame.</figcaption></figure><div><h2>Make the panel</h2><p class="big">The textile sits in a metal frame while the soft polymer cures around it. PDMS is a silicone rubber, so the finished panel bends and stretches.</p></div></div>
+    <section class="demo" aria-labelledby="pt">
+      <div class="say"><h2 id="pt">Pull it yourself</h2><p>Drag the slider to stretch the sample. The woven sheet behind this page tears along with it.</p></div>
+      <div class="pulltest" data-w="pull">
+        <svg class="bone" viewBox="0 0 620 170" role="img" aria-label="A dogbone sample being stretched"></svg>
+        <svg class="curve" viewBox="0 0 620 230" role="img" aria-label="Force rising as the sample stretches, then dropping when it breaks"></svg>
+        <div class="ctl"><label for="pull">Stretch</label><input id="pull" type="range" min="0" max="100" value="0"><button type="button" class="btn" hidden>New sample</button></div>
+        <p class="note" role="status">Illustration only. This is not lab data.</p>
+      </div>
+    </section>
+    <blockquote><p>Even small changes in processing can have a big effect on a soft material’s mechanical properties, and careful record-keeping is what makes those results trustworthy.</p><footer>What I took away from the lab</footer></blockquote>
+    <div class="reel" data-label="Photos and clips from the Cao Lab"><figure class="p"><video data-src="media/cut-red.mp4" poster="media/cut-red.jpg" width="640" height="706" muted loop playsinline aria-label="A laser cutter head firing over a red composite panel"></video><figcaption>Cutting a composite panel on the CO₂ laser.</figcaption></figure><figure class="p"><img loading="lazy" src="media/mold.webp" width="750" height="1000" alt="Stacked clear acrylic plates with a dogbone-shaped cavity"><figcaption>Acrylic dogbone molds for tensile samples.</figcaption></figure><figure class="l"><img loading="lazy" src="media/team.webp" width="1300" height="975" alt="Benjamin and two labmates in blue lab coats taking a selfie at the bench"><figcaption>With labmates at the bench.</figcaption></figure><figure class="p"><img loading="lazy" src="media/panel-lift.webp" width="825" height="1100" alt="A second red composite panel in its aluminum frame"><figcaption>A second panel in its frame.</figcaption></figure><figure class="p"><img loading="lazy" src="media/me.webp" width="796" height="1061" alt="Benjamin in a blue lab coat and green gloves giving two thumbs up in the lab"><figcaption>Me in the Cao Lab.</figcaption></figure></div>
+    <footer class="foot"><p class="mail"><a href="mailto:benpecan106@gmail.com">benpecan106@gmail.com</a></p>
+  <p class="go"><a class="btn" href="https://github.com/vegetableleaf">GitHub</a><a class="btn" href="https://www.linkedin.com/in/benjamin-zhu-19b378296/">LinkedIn</a></p></footer>
+  </div>
+</section>
+<section class="next" data-scene="2" data-name="Metal"><a href="metal.html"><span class="title"><span class="pull">Metal, printed</span><span class="pull">layer by layer</span></span><span class="big">Next: Metal</span></a></section>
+</main>
+<dialog id="box"><button type="button" class="x" aria-label="Close photo">×</button><img alt=""><p></p></dialog>
+<script src="scene.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

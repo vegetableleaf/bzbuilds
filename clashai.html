@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClashAI · Benjamin Zhu</title>
+<meta name="description" content="ClashAI: an agent that plays Clash Royale in real time, how it was trained, and how it is tested.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClashAI · Benjamin Zhu">
+<meta property="og:description" content="ClashAI: an agent that plays Clash Royale in real time, how it was trained, and how it is tested.">
+<meta property="og:url" content="https://bzbuilds.net/clashai">
+<link rel="canonical" href="https://bzbuilds.net/clashai">
+<meta name="theme-color" content="#03160f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="index.html" aria-label="Benjamin Zhu, home">bz</a>
+  <nav id="nav" aria-label="Pages"><a href="composites.html" data-p="composites">Composites</a><a href="metal.html" data-p="metal">Metal</a><a href="vision.html" data-p="vision">Vision</a><a href="clashai.html" data-p="clashai" aria-current=page>ClashAI</a><a href="hardware.html" data-p="hardware">Hardware</a><a href="security.html" data-p="security">Security</a><a href="about.html" data-p="about">About</a></nav>
+  <div class="tools">
+    <button id="found" type="button" aria-expanded="false" aria-controls="flawcard"><i></i><span><b id="count">0</b> of 7 flaws</span></button>
+    <button id="motion" type="button" aria-pressed="false">Pause motion</button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<nav class="core" aria-label="Jump"></nav>
+<button id="flaw" type="button" hidden><span>Inspect this flaw</span></button>
+<aside id="flawcard" aria-live="polite" hidden><button type="button" class="x" aria-label="Close">×</button><h2></h2><p></p></aside>
+
+<main id="main" data-page="clashai">
+<section class="page" id="top" data-scene="4" data-name="ClashAI">
+  <div class="intro">
+    <h1 class="title"><span class="pull">An AI that plays</span><span class="pull">in real time</span></h1>
+    <div class="who"><p class="big">ClashAI, a Clash Royale agent in Python and PyTorch</p><p class="when">2026 to present</p></div>
+  </div>
+  <div class="body">
+    <ul class="facts three">
+      <li><h3>Whether</h3>First it decides if this is a moment to play a card at all, or to wait.</li>
+      <li><h3>Which</h3>Then it picks a card from its hand. It plays an X-Bow control deck.</li>
+      <li><h3>Where</h3>Then it picks a tile. In the scene behind this page, a taller tile means a better place to play.</li>
+    </ul>
+    <div class="duo"><div><h2>No hidden information</h2><p class="big">The opponent’s hand, next card and elixir are never given to the model. It estimates elixir from what has been played, the way a person would.</p></div>
+      <div><h2>Copy first, then compete</h2><p class="big">It learned by imitating 14,661 professional replays, re-simulated tick by tick. After that it improved with PPO reinforcement learning against a league of opponent decks in a fast simulator.</p></div></div>
+    <section class="demo wide" aria-labelledby="ct">
+      <div class="say"><h2 id="ct">From 11,816 to 14,060 trophies</h2><p>Trophy readings from its account, up to October 23, 2026.</p></div>
+      <div class="chart" data-w="trophies"></div>
+    </section>
+    <section class="demo wide" aria-labelledby="rt">
+      <div class="say"><h2 id="rt">Ranked is still harder</h2><p>In Ranked matches, every version so far has won less than half its games. The latest one won 8.0 points more than the one before it, but the 95% interval on that gain runs from −3.0 to +19.0, so it is not proven yet.</p><details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th>Version</th><th>Matches</th><th>Won</th></tr></thead><tbody><tr><td>CLX</td><td>233</td><td>48.1%</td></tr><tr><td>CLXIII</td><td>629</td><td>32.7%</td></tr><tr><td>CLXV</td><td>150</td><td>34.7%</td></tr><tr><td>CLXVI</td><td>150</td><td>42.7%</td></tr></tbody></table></div></details></div>
+      <div class="chart" data-w="ranked"></div>
+    </section>
+    <div class="duo"><div><h2>A new model has to prove it</h2><p class="big">I compare models on the same simulated matches and use 95% bootstrap confidence intervals. The best reinforcement learning policy gained 4.7 points of win value over the one before it, and won 24 of 24 games against the first imitation model.</p></div>
+      <div><h2>Look inside</h2><p class="big">The training code, tests and full results are on GitHub.</p><p class="go"><a class="btn hot" href="https://github.com/vegetableleaf/ClashAI">ClashAI on GitHub</a></p><p class="note">Not affiliated with Supercell.</p></div></div>
+    <footer class="foot"><p class="mail"><a href="mailto:benpecan106@gmail.com">benpecan106@gmail.com</a></p>
+  <p class="go"><a class="btn" href="https://github.com/vegetableleaf">GitHub</a><a class="btn" href="https://www.linkedin.com/in/benjamin-zhu-19b378296/">LinkedIn</a></p></footer>
+  </div>
+</section>
+<section class="next" data-scene="7" data-name="Hardware"><a href="hardware.html"><span class="title"><span class="pull">Circuit boards</span><span class="pull">I drew myself</span></span><span class="big">Next: Hardware</span></a></section>
+</main>
+<dialog id="box"><button type="button" class="x" aria-label="Close photo">×</button><img alt=""><p></p></dialog>
+<script src="scene.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
